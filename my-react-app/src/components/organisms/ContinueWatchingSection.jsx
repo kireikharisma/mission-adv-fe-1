@@ -4,7 +4,7 @@ import LandscapeCard from "../molecules/LandscapeCard";
 import ArrowSlider from "../molecules/ArrowSlider";
 
 export default function ContinueWatchingSection({ data = [], onRemove }) {
-  if (!data.length) return null;
+  if (!Array.isArray(data) || data.length === 0) return null;
 
   return (
     <section className="mt-8 px-4">

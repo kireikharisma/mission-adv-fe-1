@@ -1,9 +1,16 @@
-import React from "react";
+import { useEffect, useState } from "react";
 import MovieSlide from "../molecules/MovieSlide";
-import { movies } from "../../data/movies";
+import { getMovies } from "../../services/moviesApi";
 
 export default function TopTodaySection({ onPlay }) {
-  const topTodayMovies = movies.filter((movie) => movie.isTopToday);
+  const [topTodayMovies, setTopTodayMovies] = useState([]);
+
+  useEffect(() => {
+    getMovies().then((data) => {
+      const filtered = data.filter((movie) => movie.isTopToday);
+      setTopTodayMovies(filtered);
+    });
+  }, []);
 
   return (
     <section className="mt-10 px-4">

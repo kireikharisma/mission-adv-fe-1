@@ -1,9 +1,17 @@
-import React from "react";
+import { useEffect, useState } from "react";
 import MovieSlide from "../molecules/MovieSlide";
-import { movies } from "../../data/movies";
+import { getMovies } from "../../services/moviesApi";
 
 export default function TrendingSection({ onPlay }) {
-  const trendingMovies = movies.filter((movie) => movie.isTrending);
+  const [trendingMovies, setTrendingMovies] = useState([]);
+
+  useEffect(() => {
+    getMovies().then((data) => {
+      const filtered = data.filter((movie) => movie.isTrending);
+      setTrendingMovies(filtered);
+    });
+  }, []);
+
   return (
     <section className="mt-10 px-4">
       <h5 className="text-white text-[20px] font-bold mb-4">Film Trending</h5>
