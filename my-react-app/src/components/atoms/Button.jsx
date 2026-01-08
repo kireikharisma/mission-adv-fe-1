@@ -17,11 +17,14 @@ export default function Button({
   return (
     <button
       className={`
-        py-3 px-6 text-base rounded-full font-semibold 
-        flex items-center justify-center gap-2 cursor-pointer
-        ${variants[variant]}
-        ${className}
-      `}
+    px-4 py-2 text-sm
+    sm:px-5 sm:py-2.5 sm:text-base
+    md:px-6 md:py-3 md:text-base
+    rounded-full font-semibold
+    flex items-center justify-center gap-2
+    ${variants[variant]}
+    ${className}
+  `}
       {...props}
     >
       {icon && <img src={icon} alt="" className="w-5 h-5" />}

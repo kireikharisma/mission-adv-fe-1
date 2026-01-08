@@ -13,7 +13,7 @@ export default function HeroSection({ image = HeadlineContent }) {
       />
 
       <div className="absolute inset-0 flex items-center ">
-        <div className="px-10 md:px-16 lg:px-24">
+        <div className="px-6 sm:px-10 md:px-16 lg:px-24 w-full">
           <div className="flex flex-col items-start gap-6 max-w-2xl">
             <LabelHeroSection
               title="Duty After School"
